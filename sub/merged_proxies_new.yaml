@@ -28,7 +28,7 @@ proxies:
 - name: France_Paris_hysteria_0_1
   type: hysteria
   server: 62.210.70.191
-  port: 24667
+  port: 33221
   auth-str: dongtaiwang.com
   sni: bing.com
   skip-cert-verify: true
@@ -37,67 +37,20 @@ proxies:
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
-- name: France_Paris_hysteria2_2_3
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::10
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: France_Paris_hysteria2_3_4
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::17
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: France_Paris_hysteria2_4_5
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::11
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: France_Paris_hysteria2_6_7
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::13
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: France_Paris_hysteria2_8_9
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::15
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: France_Paris_hysteria2_10_11
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::16
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
 - name: United States_San Jose_hy_0
+  type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  auth_str: dongtaiwang.com
+  up: 1000
+  down: 1000
+  fast-open: true
+  protocol: udp
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: United States_San Jose_hy_1
   type: hysteria
   server: 137.175.82.41
   port: 20022
@@ -112,8 +65,8 @@ proxies:
   - h3
 - name: United States_San Jose_hy_2
   type: hysteria
-  server: 137.175.82.44
-  port: 443
+  server: 137.175.82.41
+  port: 25671
   auth_str: dongtaiwang.com
   up: 1000
   down: 1000
@@ -123,10 +76,10 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-- name: United States_San Jose_hy_3
+- name: United States_San Jose_hy_4
   type: hysteria
-  server: 137.175.82.42
-  port: 20022
+  server: 137.175.82.41
+  port: 25672
   auth_str: dongtaiwang.com
   up: 1000
   down: 1000
@@ -136,16 +89,16 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-- name: Germany_Unknown_hy_4
+- name: United States_San Jose_hy_7
   type: hysteria
-  server: 5.83.129.90
-  port: 54177
+  server: 137.175.82.41
+  port: 25673
   auth_str: dongtaiwang.com
   up: 1000
   down: 1000
   fast-open: true
   protocol: udp
-  sni: apple.com
+  sni: bing.com
   skip-cert-verify: true
   alpn:
   - h3
@@ -254,10 +207,10 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-- name: United States_San Jose_hysteria_sb_2
+- name: United States_San Jose_hysteria_sb_1
   type: hysteria
-  server: 137.175.82.43
-  port: 20022
+  server: 137.175.82.41
+  port: 35678
   up: 20
   down: 20
   auth-str: dongtaiwang.com
@@ -267,10 +220,10 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-- name: United States_San Jose_hysteria_sb_3
+- name: United States_San Jose_hysteria_sb_2
   type: hysteria
-  server: 137.175.82.42
-  port: 20022
+  server: 137.175.82.41
+  port: 25674
   up: 20
   down: 20
   auth-str: dongtaiwang.com
@@ -316,31 +269,26 @@ proxy-groups:
   type: select
   proxies:
   - 自动选择
-  - France_Paris_hysteria2_8_9
+  - France_Paris_hysteria_0_1
   - France_Paris_hy2_0
+  - United States_Unknown_shadowquic_shadowquic_0
+  - United States_San Jose_hy_7
+  - France_Paris_hy2_4
+  - France_Paris_vless_xray_2_0_0
+  - United States_San Jose_mieru_mieru_0_0_0_0
+  - France_Paris_vless_xray_4_0_0
+  - United States_San Jose_hy_2
+  - United States_San Jose_hysteria_sb_2
+  - United States_San Jose_hysteria_sb_1
+  - United States_San Jose_hy_4
+  - United States_San Jose_hysteria_sb_0
   - United States_San Jose_hy_0
   - United States_Los Angeles_shadowquic_shadowquic_2
-  - France_Paris_hy2_2
-  - France_Paris_hysteria2_3_4
-  - United States_San Jose_hysteria_sb_2
-  - France_Paris_hy2_1
-  - France_Paris_hy2_4
+  - United States_San Jose_hy_1
   - France_Paris_vless_xray_6_0_0
-  - United States_San Jose_hy_3
+  - France_Paris_hy2_2
+  - France_Paris_hy2_1
   - France_Paris_vless_xray_0_0_0
-  - United States_San Jose_hysteria_sb_0
-  - France_Paris_vless_xray_2_0_0
-  - France_Paris_vless_xray_4_0_0
-  - United States_Unknown_shadowquic_shadowquic_0
-  - France_Paris_hysteria2_6_7
-  - United States_San Jose_hy_2
-  - United States_San Jose_mieru_mieru_0_0_0_0
-  - France_Paris_hysteria_0_1
-  - Germany_Unknown_hy_4
-  - United States_San Jose_hysteria_sb_3
-  - France_Paris_hysteria2_4_5
-  - France_Paris_hysteria2_2_3
-  - France_Paris_hysteria2_10_11
 - name: 自动选择
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -348,16 +296,11 @@ proxy-groups:
   tolerance: 50
   proxies:
   - France_Paris_hysteria_0_1
-  - France_Paris_hysteria2_2_3
-  - France_Paris_hysteria2_3_4
-  - France_Paris_hysteria2_4_5
-  - France_Paris_hysteria2_6_7
-  - France_Paris_hysteria2_8_9
-  - France_Paris_hysteria2_10_11
   - United States_San Jose_hy_0
+  - United States_San Jose_hy_1
   - United States_San Jose_hy_2
-  - United States_San Jose_hy_3
-  - Germany_Unknown_hy_4
+  - United States_San Jose_hy_4
+  - United States_San Jose_hy_7
   - France_Paris_hy2_0
   - France_Paris_hy2_1
   - France_Paris_hy2_2
@@ -367,8 +310,8 @@ proxy-groups:
   - France_Paris_vless_xray_4_0_0
   - France_Paris_vless_xray_6_0_0
   - United States_San Jose_hysteria_sb_0
+  - United States_San Jose_hysteria_sb_1
   - United States_San Jose_hysteria_sb_2
-  - United States_San Jose_hysteria_sb_3
   - United States_San Jose_mieru_mieru_0_0_0_0
   - United States_Unknown_shadowquic_shadowquic_0
   - United States_Los Angeles_shadowquic_shadowquic_2
